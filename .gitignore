@@ -1,0 +1,5 @@
+# Dados baixados por src/download_data.py (a licença do MovieLens não permite redistribuir)
+data/
+__pycache__/
+*.pyc
+.pytest_cache/
