@@ -7,6 +7,10 @@ DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data", "ml-100k")
 COLS = ["user_id", "item_id", "rating", "timestamp"]
 
 def load_ratings(path):
+    if not os.path.exists(path):
+        raise FileNotFoundError(
+            f"{path} não encontrado. Rode `python3 download_data.py` dentro de src/ para baixar o MovieLens 100k."
+        )
     return pd.read_csv(path, sep="\t", names=COLS, engine="python")
 
 def load_full_dataset():
